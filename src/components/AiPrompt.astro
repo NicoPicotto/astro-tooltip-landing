@@ -30,19 +30,22 @@ Steps:
        Props: text, placement, as, label, theme, delay, size, offset,
        maxWidth, open.
 4. Popovers: import Popover from "astro-tooltip/Popover.astro";
-       <Popover label="Options" placement="bottom-start">…links…</Popover>
+       <Popover triggerText="Options" placement="bottom-start">…links…</Popover>
        Custom trigger: <span slot="trigger">⋯</span>
-       Props: label, placement ("bottom"|"top"|"left"|"right"|"bottom-start"|
+       Props: triggerText, placement ("bottom"|"top"|"left"|"right"|"bottom-start"|
        "bottom-end"|"top-start"|"top-end"), mode ("auto"|"manual"), theme,
        id, triggerClass, triggerProps.
    Raw popover: <button popovertarget="m" style="anchor-name: --m">…</button>
-       <div id="m" popover data-popover="bottom" style="position-anchor: --m">…</div>
+       <div id="m" popover data-popover="bottom" data-popover-anchored
+            style="position-anchor: --m">…</div>
 
 Rules and best practices:
 - Tooltip text must be short and non-interactive. Links/buttons inside? Use a Popover.
 - Prefer <Tooltip as="…"> over wrapper mode: it renders the trigger itself and
   wires aria-describedby at build time.
 - Don't put <Popover> inside a <p> (the panel is a <div>).
+- data-tooltip draws the trigger's ::after: it can't go on void elements
+  (<input>, <img>, <select>, <textarea>) — wrap them with <Tooltip> instead.
 - Style with CSS custom properties: --tooltip-bg, --tooltip-color,
   --tooltip-border, --tooltip-radius, --tooltip-padding, --tooltip-font-size,
   --tooltip-max-width, --tooltip-offset, --tooltip-delay, --tooltip-duration;

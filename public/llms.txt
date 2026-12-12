@@ -29,7 +29,7 @@ export default defineConfig({
 });
 ```
 
-No CSS import needed — the integration injects the stylesheet automatically.
+No CSS import needed — the integration injects the stylesheet automatically. Without the integration (or outside Astro), import it yourself: `import "astro-tooltip/styles.css";`
 
 ## Tooltips
 
@@ -79,28 +79,28 @@ import Tooltip from "astro-tooltip/Tooltip.astro";
 import Popover from "astro-tooltip/Popover.astro";
 ---
 
-<Popover label="Options" placement="bottom-start">
+<Popover triggerText="Options" placement="bottom-start">
   <a href="/settings">Settings</a>
   <a href="/logout">Log out</a>
 </Popover>
 
 <!-- Custom trigger content -->
-<Popover placement="top">
+<Popover placement="top" triggerProps={{ "aria-label": "More" }}>
   <span slot="trigger">⋯</span>
   <p>Anything goes in here.</p>
 </Popover>
 ```
 
-**Props:** `label`, `placement` (`"bottom"` default | `"top"` | `"left"` | `"right"` | `"bottom-start"` | `"bottom-end"` | `"top-start"` | `"top-end"`), `mode` (`"auto"` light-dismiss | `"manual"`), `theme`, `id`, `triggerClass`, `triggerProps`.
+**Props:** `triggerText` (`label` is a deprecated alias), `placement` (`"bottom"` default | `"top"` | `"left"` | `"right"` | `"bottom-start"` | `"bottom-end"` | `"top-start"` | `"top-end"`), `mode` (`"auto"` light-dismiss | `"manual"`), `theme`, `id`, `triggerClass`, `triggerProps`.
 
 Raw markup:
 
 ```html
 <button popovertarget="menu" style="anchor-name: --menu">Options</button>
-<div id="menu" popover data-popover="bottom" style="position-anchor: --menu">…</div>
+<div id="menu" popover data-popover="bottom" data-popover-anchored style="position-anchor: --menu">…</div>
 ```
 
-Without `position-anchor` the popover opens centred (browser default). Do not put a `<Popover>` inside a `<p>` (the panel is a `<div>`).
+Without `data-popover-anchored` and a `position-anchor` the popover opens centred (browser default); an inline `position-anchor` alone also still works. Do not put a `<Popover>` inside a `<p>` (the panel is a `<div>`).
 
 ## CSS custom properties
 
@@ -129,6 +129,17 @@ Popovers use the same names with a `--popover-` prefix. All styles live in `@lay
 - Prefer `<Tooltip as="…">` over wrapper mode for accessibility.
 - Accessibility is built in: the tooltip text never pollutes the trigger's accessible name, tooltips show on keyboard focus, hover only applies on hover-capable devices, and `prefers-reduced-motion` is respected.
 - Known trade-off of zero JS: Escape does not hide a hover tooltip (popovers do close on Escape).
+- If you use cascade layers (e.g. Tailwind v4), declare `@layer astro-tooltip, theme, base, components, utilities;` first so the library sits below your styles.
+
+## Limitations
+
+- The tooltip is the trigger's own `::after`: it can't render on void/replaced elements (`<input>`, `<img>`, `<select>`, `<textarea>`, `<iframe>`) and collides with an `::after` the element already uses. Wrap the element with `<Tooltip>` instead.
+- Clicking the tooltip clicks the trigger (it's part of it).
+- It can't rise above an ancestor's stacking context (`transform`, `filter`, `isolation`…).
+- Inside a transformed ancestor it stays next to its trigger, but "fits" is measured against that ancestor.
+- Classic (non-anchored) layer: a trigger with `overflow: hidden` clips its tooltip, and nothing flips.
+- Touch devices don't show tooltips. Never put information only in a tooltip.
+- Safari: a WebKit bug skips transitions on anchor-positioned `::after`, so tooltips appear without the fade and the hover bridge onto the tooltip doesn't work there.
 
 ## Links
 

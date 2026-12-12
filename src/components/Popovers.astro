@@ -27,7 +27,7 @@ const itemClass =
     <Reveal animation="up" as="div" class="mb-16">
       <div class="bg-surface border border-zinc-800 rounded-xl p-10 flex flex-wrap items-center justify-center gap-4 min-h-60">
 
-        <Popover label="Account ▾" placement="bottom-start" triggerClass={triggerClass} class="!p-1.5">
+        <Popover triggerText="Account ▾" placement="bottom-start" triggerClass={triggerClass} class="!p-1.5">
           <a href="#popovers" class={itemClass}>Profile</a>
           <a href="#popovers" class={itemClass}>Settings</a>
           <a href="#popovers" class={itemClass}>Billing</a>
@@ -35,13 +35,13 @@ const itemClass =
           <a href="#popovers" class={`${itemClass} text-red-400 hover:text-red-300`}>Log out</a>
         </Popover>
 
-        <Popover label="What's new?" placement="top" triggerClass={triggerClass}>
-          <span class="block text-xs text-accent font-mono mb-1">v0.1.0</span>
-          <strong class="block font-display text-white mb-1">Hello, world.</strong>
-          <span class="block text-sm text-zinc-400 leading-relaxed">Tooltips and popovers with zero runtime JavaScript. Press Escape to close me.</span>
+        <Popover triggerText="What's new?" placement="top" triggerClass={triggerClass}>
+          <span class="block text-xs text-accent font-mono mb-1">v0.2.0</span>
+          <strong class="block font-display text-white mb-1">Hover onto tooltips.</strong>
+          <span class="block text-sm text-zinc-400 leading-relaxed">Plus <code>triggerText</code>, object styles and reproducible ids. Still zero JS. Press Escape to close me.</span>
         </Popover>
 
-        <Popover label="Light" placement="right" theme="light" triggerClass={triggerClass}>
+        <Popover triggerText="Light" placement="right" theme="light" triggerClass={triggerClass}>
           <span class="block text-sm leading-relaxed">A light panel, placed to the right. It flips if there's no room.</span>
         </Popover>
 
@@ -61,13 +61,13 @@ const itemClass =
 import Popover from "astro-tooltip/Popover.astro";
 ---
 
-<Popover label="Account ▾" placement="bottom-start">
+<Popover triggerText="Account ▾" placement="bottom-start">
   <a href="/profile">Profile</a>
   <a href="/settings">Settings</a>
 </Popover>
 
 <!-- custom trigger content -->
-<Popover placement="top">
+<Popover placement="top" triggerProps={{ "aria-label": "More" }}>
   <span slot="trigger">⋯</span>
   <p>Anything goes in here.</p>
 </Popover>`} />
@@ -81,6 +81,7 @@ import Popover from "astro-tooltip/Popover.astro";
 
 <div id="menu" popover
      data-popover="bottom-start"
+     data-popover-anchored
      style="position-anchor: --menu">
   …
 </div>
