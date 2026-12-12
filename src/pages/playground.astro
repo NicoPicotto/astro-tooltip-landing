@@ -1,0 +1,331 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Nav from "../components/Nav.astro";
+
+const sliders = [
+  { key: "offset",   label: "--tooltip-offset",    min: 0,   max: 32,  step: 1,    value: 8,     unit: "px" },
+  { key: "radius",   label: "--tooltip-radius",    min: 0,   max: 24,  step: 1,    value: 6,     unit: "px" },
+  { key: "maxWidth", label: "--tooltip-max-width", min: 6,   max: 30,  step: 1,    value: 16,    unit: "rem" },
+  { key: "fontSize", label: "--tooltip-font-size", min: 0.7, max: 1.2, step: 0.05, value: 0.8125, unit: "rem" },
+] as const;
+
+const btnClass =
+  "px-3 py-1.5 rounded text-sm font-mono border border-zinc-700 text-zinc-400 hover:border-zinc-500 hover:text-white transition-all duration-150";
+---
+
+<Layout
+  title="Playground — astro-tooltip"
+  description="Try astro-tooltip live. Change the text, placement, theme and CSS variables — see the result instantly and copy the generated snippet."
+>
+  <Nav />
+
+  <main class="pt-14">
+
+    <!-- Header -->
+    <section class="py-20 px-6 border-b border-zinc-800">
+      <div class="max-w-6xl mx-auto">
+        <a href="/" class="inline-flex items-center gap-1.5 text-xs text-zinc-600 hover:text-zinc-400 transition-colors duration-150 mb-8">
+          ← Back to site
+        </a>
+        <p class="text-xs text-zinc-600 uppercase tracking-widest mb-3">Playground</p>
+        <h1 class="font-display font-bold text-5xl sm:text-6xl text-white leading-tight">
+          Try it live.
+        </h1>
+        <p class="mt-4 text-zinc-400 max-w-lg text-lg">
+          Write the text, pick a placement and a theme, tune the CSS variables — then copy the generated snippet.
+        </p>
+      </div>
+    </section>
+
+    <!-- Playground -->
+    <section class="py-16 px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid lg:grid-cols-[300px_1fr] gap-10 items-start">
+
+          <!-- ── Controls ─────────────────────────────────────── -->
+          <div class="lg:sticky lg:top-20 flex flex-col gap-8">
+
+            <div>
+              <label for="pg-text" class="text-xs text-zinc-600 uppercase tracking-widest mb-3 block">Text</label>
+              <input
+                id="pg-text"
+                type="text"
+                value="Save your changes"
+                maxlength="140"
+                class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-zinc-200 focus:outline-none focus:border-zinc-500 transition-colors"
+              />
+            </div>
+
+            <div>
+              <p class="text-xs text-zinc-600 uppercase tracking-widest mb-3">Placement</p>
+              <div class="flex flex-wrap gap-2">
+                {["top", "bottom", "left", "right"].map((p) => (
+                  <button data-placement-btn={p} class={btnClass}>{p}</button>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <p class="text-xs text-zinc-600 uppercase tracking-widest mb-3">Theme</p>
+              <div class="flex flex-wrap gap-2">
+                {["dark", "light", "brand"].map((t) => (
+                  <button data-theme-btn={t} class={btnClass}>{t}</button>
+                ))}
+              </div>
+              <p class="text-xs text-zinc-700 mt-1.5">brand = custom colours via CSS vars</p>
+            </div>
+
+            <div class="flex flex-col gap-6">
+              {sliders.map(({ key, label, min, max, step, value, unit }) => (
+                <div>
+                  <div class="flex justify-between items-baseline mb-2">
+                    <label for={`sl-${key}`} class="text-xs font-mono text-zinc-400">{label}</label>
+                    <span data-slider-value={key} class="text-xs text-accent font-mono tabular-nums w-16 text-right">{value}{unit}</span>
+                  </div>
+                  <input
+                    id={`sl-${key}`}
+                    type="range"
+                    class="pg-slider w-full"
+                    data-slider={key}
+                    data-unit={unit}
+                    data-default={value}
+                    min={min}
+                    max={max}
+                    step={step}
+                    value={value}
+                  />
+                </div>
+              ))}
+            </div>
+
+            <button id="pg-reset" class="self-start text-xs text-zinc-600 hover:text-zinc-300 transition-colors">Reset all</button>
+          </div>
+
+          <!-- ── Preview + Snippet ──────────────────────────────── -->
+          <div class="flex flex-col gap-8 lg:sticky lg:top-20 lg:self-start">
+
+            <!-- Preview -->
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <p class="text-xs text-zinc-600 uppercase tracking-widest">Preview</p>
+                <label class="flex items-center gap-2 text-xs text-zinc-400 select-none cursor-pointer">
+                  <input id="pg-pin" type="checkbox" checked class="accent-[#b9ff57]" />
+                  Pin open
+                </label>
+              </div>
+
+              <div class="bg-surface border border-zinc-800 rounded-xl min-h-80 flex items-center justify-center p-10">
+                <button
+                  id="pg-target"
+                  data-tooltip="Save your changes"
+                  data-tooltip-open
+                  class="font-display font-bold text-sm border border-zinc-700 text-zinc-200 px-6 py-3 rounded-lg hover:border-accent hover:text-accent transition-colors duration-200"
+                >
+                  Hover me
+                </button>
+              </div>
+            </div>
+
+            <!-- Snippet output -->
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <p class="text-xs text-zinc-600 uppercase tracking-widest">Generated snippet</p>
+                <div class="flex border border-zinc-800 rounded-lg overflow-hidden text-xs font-mono">
+                  <button data-syntax-btn="attr" class="px-3 py-1.5 text-zinc-500 hover:text-zinc-300 transition-colors duration-100">
+                    data-tooltip
+                  </button>
+                  <button data-syntax-btn="component" class="px-3 py-1.5 text-zinc-500 hover:text-zinc-300 transition-colors duration-100">
+                    &lt;Tooltip&gt;
+                  </button>
+                </div>
+              </div>
+
+              <div class="relative group">
+                <pre
+                  class="bg-surface border border-zinc-800 rounded-xl p-5 overflow-x-auto text-sm font-mono text-zinc-300 leading-relaxed min-h-24"
+                ><code id="pg-snippet"></code></pre>
+                <button
+                  id="pg-copy"
+                  class="absolute top-3 right-3 text-xs text-zinc-500 border border-zinc-700 rounded px-2 py-1 opacity-0 group-hover:opacity-100 hover:text-white hover:border-zinc-500 transition-all duration-150"
+                >
+                  Copy
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</Layout>
+
+<!-- ─── Playground styles ──────────────────────────────────────────────── -->
+<style is:global>
+  .pg-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 3px;
+    border-radius: 99px;
+    outline: none;
+    cursor: pointer;
+    background: linear-gradient(to right, #b9ff57 var(--pct, 0%), #3f3f46 var(--pct, 0%));
+  }
+  .pg-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #b9ff57;
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+  .pg-slider:hover::-webkit-slider-thumb { transform: scale(1.25); }
+  .pg-slider::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border: none;
+    border-radius: 50%;
+    background: #b9ff57;
+    cursor: pointer;
+  }
+  [data-placement-btn].pg-active,
+  [data-theme-btn].pg-active {
+    border-color: #b9ff57;
+    color: #b9ff57;
+    background-color: rgb(185 255 87 / 0.08);
+  }
+  [data-syntax-btn].pg-syn-active {
+    background-color: #27272a;
+    color: #ffffff;
+  }
+</style>
+
+<!-- The playground UI itself needs a little JS to react to the controls.
+     The tooltip it drives is still 100% CSS. -->
+<script>
+  type State = {
+    text: string;
+    placement: string;
+    theme: string;
+    pin: boolean;
+    syntax: "attr" | "component";
+    vars: Record<string, number>;
+  };
+
+  const target = document.getElementById("pg-target") as HTMLButtonElement;
+  const textInput = document.getElementById("pg-text") as HTMLInputElement;
+  const pin = document.getElementById("pg-pin") as HTMLInputElement;
+  const snippetEl = document.getElementById("pg-snippet") as HTMLElement;
+  const sliders = [...document.querySelectorAll<HTMLInputElement>("[data-slider]")];
+
+  const VAR_NAMES: Record<string, string> = {
+    offset: "--tooltip-offset",
+    radius: "--tooltip-radius",
+    maxWidth: "--tooltip-max-width",
+    fontSize: "--tooltip-font-size",
+  };
+  const BRAND = { "--tooltip-bg": "#b9ff57", "--tooltip-color": "#09090b", "--tooltip-border": "transparent" };
+
+  const defaults = (): State => ({
+    text: "Save your changes",
+    placement: "top",
+    theme: "dark",
+    pin: true,
+    syntax: "attr",
+    vars: Object.fromEntries(sliders.map((s) => [s.dataset.slider!, Number(s.dataset.default)])),
+  });
+  let state = defaults();
+
+  const unitOf = (key: string) => sliders.find((s) => s.dataset.slider === key)!.dataset.unit!;
+  const fmt = (key: string, v: number) => `${+v.toFixed(4)}${unitOf(key)}`;
+
+  // Only emit the vars that differ from the defaults (plus brand colours).
+  function changedVars(): [string, string][] {
+    const base = defaults().vars;
+    const out: [string, string][] = Object.entries(state.vars)
+      .filter(([k, v]) => v !== base[k])
+      .map(([k, v]) => [VAR_NAMES[k], fmt(k, v)]);
+    if (state.theme === "brand") out.unshift(...(Object.entries(BRAND) as [string, string][]));
+    return out;
+  }
+
+  const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+  function buildSnippet(): string {
+    const vars = changedVars();
+    const styleStr = vars.map(([k, v]) => `${k}: ${v}`).join("; ");
+    const text = state.text.replace(/"/g, "&quot;");
+    if (state.syntax === "attr") {
+      const attrs = [`data-tooltip="${text}"`];
+      if (state.placement !== "top") attrs.push(`data-tooltip-placement="${state.placement}"`);
+      if (state.theme === "light") attrs.push(`data-tooltip-theme="light"`);
+      if (styleStr) attrs.push(`style="${styleStr}"`);
+      return `<button\n  ${attrs.join("\n  ")}\n>\n  Hover me\n</button>`;
+    }
+    const props = [`as="button"`, `text="${text}"`];
+    if (state.placement !== "top") props.push(`placement="${state.placement}"`);
+    if (state.theme === "light") props.push(`theme="light"`);
+    if (styleStr) props.push(`style="${styleStr}"`);
+    return `---\nimport Tooltip from "astro-tooltip/Tooltip.astro";\n---\n\n<Tooltip\n  ${props.join("\n  ")}\n>\n  Hover me\n</Tooltip>`;
+  }
+
+  function render() {
+    target.setAttribute("data-tooltip", state.text || " ");
+    target.toggleAttribute("data-tooltip-open", state.pin);
+    if (state.placement === "top") target.removeAttribute("data-tooltip-placement");
+    else target.setAttribute("data-tooltip-placement", state.placement);
+    if (state.theme === "light") target.setAttribute("data-tooltip-theme", "light");
+    else target.removeAttribute("data-tooltip-theme");
+
+    target.removeAttribute("style");
+    for (const [k, v] of changedVars()) target.style.setProperty(k, v);
+
+    for (const s of sliders) {
+      const key = s.dataset.slider!;
+      const v = state.vars[key];
+      s.value = String(v);
+      const pct = ((v - Number(s.min)) / (Number(s.max) - Number(s.min))) * 100;
+      s.style.setProperty("--pct", `${pct}%`);
+      document.querySelector(`[data-slider-value="${key}"]`)!.textContent = fmt(key, v);
+    }
+    document.querySelectorAll<HTMLElement>("[data-placement-btn]").forEach((b) =>
+      b.classList.toggle("pg-active", b.dataset.placementBtn === state.placement)
+    );
+    document.querySelectorAll<HTMLElement>("[data-theme-btn]").forEach((b) =>
+      b.classList.toggle("pg-active", b.dataset.themeBtn === state.theme)
+    );
+    document.querySelectorAll<HTMLElement>("[data-syntax-btn]").forEach((b) =>
+      b.classList.toggle("pg-syn-active", b.dataset.syntaxBtn === state.syntax)
+    );
+    textInput.value = state.text;
+    pin.checked = state.pin;
+    snippetEl.innerHTML = esc(buildSnippet());
+  }
+
+  textInput.addEventListener("input", () => { state.text = textInput.value; render(); });
+  pin.addEventListener("change", () => { state.pin = pin.checked; render(); });
+  sliders.forEach((s) =>
+    s.addEventListener("input", () => { state.vars[s.dataset.slider!] = Number(s.value); render(); })
+  );
+  document.querySelectorAll<HTMLElement>("[data-placement-btn]").forEach((b) =>
+    b.addEventListener("click", () => { state.placement = b.dataset.placementBtn!; render(); })
+  );
+  document.querySelectorAll<HTMLElement>("[data-theme-btn]").forEach((b) =>
+    b.addEventListener("click", () => { state.theme = b.dataset.themeBtn!; render(); })
+  );
+  document.querySelectorAll<HTMLElement>("[data-syntax-btn]").forEach((b) =>
+    b.addEventListener("click", () => { state.syntax = b.dataset.syntaxBtn as State["syntax"]; render(); })
+  );
+  document.getElementById("pg-reset")!.addEventListener("click", () => { state = defaults(); render(); });
+  document.getElementById("pg-copy")!.addEventListener("click", (e) => {
+    const btn = e.currentTarget as HTMLButtonElement;
+    navigator.clipboard.writeText(buildSnippet()).then(() => {
+      btn.textContent = "Copied!";
+      setTimeout(() => { btn.textContent = "Copy"; }, 1500);
+    });
+  });
+
+  render();
+</script>

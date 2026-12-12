@@ -1,0 +1,94 @@
+---
+import Reveal from "astro-reveal/Reveal.astro";
+import Popover from "astro-tooltip/Popover.astro";
+import CodeBlock from "./CodeBlock.astro";
+
+const triggerClass =
+  "font-display font-bold text-sm border border-zinc-700 text-zinc-200 px-5 py-3 rounded-lg hover:border-accent hover:text-accent transition-colors duration-200";
+const itemClass =
+  "block w-full text-left text-sm text-zinc-300 px-3 py-2 rounded-md hover:bg-zinc-800 hover:text-white transition-colors duration-150";
+---
+
+<section id="popovers" class="py-section px-6">
+  <div class="max-w-6xl mx-auto">
+
+    <Reveal animation="up" as="div" class="mb-16">
+      <p class="text-xs text-zinc-600 uppercase tracking-widest mb-3">Popovers</p>
+      <h2 class="font-display font-bold text-4xl sm:text-5xl text-white leading-tight">
+        Click popovers.<br />
+        <span class="text-zinc-500">Still zero JS.</span>
+      </h2>
+      <p class="mt-4 text-zinc-400 max-w-lg">
+        Built on the native Popover API. Opening, closing, click-outside and <code>Escape</code> are handled by the browser — the component just wires the trigger, the anchor and the styles at build time.
+      </p>
+    </Reveal>
+
+    <!-- Live demos -->
+    <Reveal animation="up" as="div" class="mb-16">
+      <div class="bg-surface border border-zinc-800 rounded-xl p-10 flex flex-wrap items-center justify-center gap-4 min-h-60">
+
+        <Popover label="Account ▾" placement="bottom-start" triggerClass={triggerClass} class="!p-1.5">
+          <a href="#popovers" class={itemClass}>Profile</a>
+          <a href="#popovers" class={itemClass}>Settings</a>
+          <a href="#popovers" class={itemClass}>Billing</a>
+          <hr class="my-1.5 border-zinc-800" />
+          <a href="#popovers" class={`${itemClass} text-red-400 hover:text-red-300`}>Log out</a>
+        </Popover>
+
+        <Popover label="What's new?" placement="top" triggerClass={triggerClass}>
+          <span class="block text-xs text-accent font-mono mb-1">v0.1.0</span>
+          <strong class="block font-display text-white mb-1">Hello, world.</strong>
+          <span class="block text-sm text-zinc-400 leading-relaxed">Tooltips and popovers with zero runtime JavaScript. Press Escape to close me.</span>
+        </Popover>
+
+        <Popover label="Light" placement="right" theme="light" triggerClass={triggerClass}>
+          <span class="block text-sm leading-relaxed">A light panel, placed to the right. It flips if there's no room.</span>
+        </Popover>
+
+        <Popover placement="bottom" triggerClass={triggerClass} triggerProps={{ "aria-label": "More options", "data-tooltip": "" }}>
+          <span slot="trigger">⋯</span>
+          <span class="block text-sm text-zinc-400 leading-relaxed">The trigger has a tooltip too. They compose.</span>
+        </Popover>
+
+      </div>
+    </Reveal>
+
+    <!-- Snippets -->
+    <div class="grid lg:grid-cols-2 gap-8">
+      <Reveal animation="left" as="div" class="min-w-0">
+        <p class="text-xs text-zinc-600 uppercase tracking-widest mb-3">Component</p>
+        <CodeBlock code={`---
+import Popover from "astro-tooltip/Popover.astro";
+---
+
+<Popover label="Account ▾" placement="bottom-start">
+  <a href="/profile">Profile</a>
+  <a href="/settings">Settings</a>
+</Popover>
+
+<!-- custom trigger content -->
+<Popover placement="top">
+  <span slot="trigger">⋯</span>
+  <p>Anything goes in here.</p>
+</Popover>`} />
+      </Reveal>
+      <Reveal animation="right" as="div" class="min-w-0">
+        <p class="text-xs text-zinc-600 uppercase tracking-widest mb-3">Raw HTML</p>
+        <CodeBlock code={`<button popovertarget="menu"
+        style="anchor-name: --menu">
+  Account ▾
+</button>
+
+<div id="menu" popover
+     data-popover="bottom-start"
+     style="position-anchor: --menu">
+  …
+</div>
+
+<!-- no anchor? it opens centred,
+     the browser default -->`} />
+      </Reveal>
+    </div>
+
+  </div>
+</section>

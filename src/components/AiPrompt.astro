@@ -1,0 +1,108 @@
+---
+import Reveal from "astro-reveal/Reveal.astro";
+
+const prompt = `Integrate the astro-tooltip library into this Astro project.
+
+What it is: tooltips and popovers for Astro with ZERO runtime JavaScript.
+Tooltips are pure CSS (data-tooltip + native CSS anchor positioning, with a
+classic CSS fallback). Popovers use the native HTML Popover API. There is no
+JS mode and no JS option: do not add scripts for tooltips or popovers.
+
+Steps:
+1. Install the package: \`npx astro add astro-tooltip\` (or \`npm install astro-tooltip\`)
+2. Add the integration in astro.config:
+     import tooltip from "astro-tooltip";
+     export default defineConfig({ integrations: [tooltip()] });
+   No need to import any CSS manually; the integration injects it.
+3. Tooltips, in either of two equivalent ways:
+   - Raw attribute (works on any HTML, including React/Vue/Svelte output):
+       <button data-tooltip="Save your changes">Save</button>
+       Icon-only buttons: <button aria-label="Copy" data-tooltip>⎘</button>
+       (empty data-tooltip shows the aria-label)
+       Attributes: data-tooltip-placement ("top"|"bottom"|"left"|"right"),
+       data-tooltip-theme ("dark"|"light"), data-tooltip-delay
+       ("instant"|"short"|"long"), data-tooltip-size ("small"|"large"),
+       data-tooltip-open (force visible).
+   - Component: import Tooltip from "astro-tooltip/Tooltip.astro";
+       <Tooltip as="button" text="Save your changes">Save</Tooltip>
+       <Tooltip as="button" text="Delete" label>🗑</Tooltip>   (icon-only)
+       <Tooltip text="Hint"><a href="/x">wrapped</a></Tooltip>  (wrapper mode)
+       Props: text, placement, as, label, theme, delay, size, offset,
+       maxWidth, open.
+4. Popovers: import Popover from "astro-tooltip/Popover.astro";
+       <Popover label="Options" placement="bottom-start">…links…</Popover>
+       Custom trigger: <span slot="trigger">⋯</span>
+       Props: label, placement ("bottom"|"top"|"left"|"right"|"bottom-start"|
+       "bottom-end"|"top-start"|"top-end"), mode ("auto"|"manual"), theme,
+       id, triggerClass, triggerProps.
+   Raw popover: <button popovertarget="m" style="anchor-name: --m">…</button>
+       <div id="m" popover data-popover="bottom" style="position-anchor: --m">…</div>
+
+Rules and best practices:
+- Tooltip text must be short and non-interactive. Links/buttons inside? Use a Popover.
+- Prefer <Tooltip as="…"> over wrapper mode: it renders the trigger itself and
+  wires aria-describedby at build time.
+- Don't put <Popover> inside a <p> (the panel is a <div>).
+- Style with CSS custom properties: --tooltip-bg, --tooltip-color,
+  --tooltip-border, --tooltip-radius, --tooltip-padding, --tooltip-font-size,
+  --tooltip-max-width, --tooltip-offset, --tooltip-delay, --tooltip-duration;
+  popovers use the same names with a --popover- prefix.
+- Variables can be set on :root or any ancestor. Precedence:
+  inline style > preset attribute > inherited > default.
+- All styles live in @layer astro-tooltip, so normal CSS overrides them.
+- Accessibility (focus-visible, reduced motion, accessible names) is handled
+  by the library.
+
+Do not install Tippy, Popper or Floating UI, and do not hand-roll tooltip JS:
+use the package's API.`;
+---
+
+<section class="py-section px-6">
+  <div class="max-w-6xl mx-auto">
+
+    <Reveal animation="up" as="div" class="mb-12">
+      <p class="text-xs text-zinc-600 uppercase tracking-widest mb-3">AI prompt</p>
+      <h2 class="font-display font-bold text-4xl sm:text-5xl text-white leading-tight">
+        Works with your AI, too.
+      </h2>
+      <p class="mt-4 text-zinc-400 max-w-lg">
+        Paste this into Cursor, Claude, ChatGPT, or any coding assistant. It covers the full API, the gotchas, and the best practices — so your AI doesn't reach for Tippy out of habit.
+      </p>
+    </Reveal>
+
+    <Reveal animation="up" as="div">
+      <div class="border border-zinc-800 rounded-2xl overflow-hidden bg-surface">
+
+        <!-- Card header -->
+        <div class="flex items-center justify-between px-5 py-3.5 border-b border-zinc-800">
+          <div class="flex items-center gap-2.5">
+            <span class="text-accent text-xs">✦</span>
+            <span class="text-xs font-mono text-zinc-400">astro-tooltip integration prompt</span>
+          </div>
+          <button
+            class="flex items-center gap-2 text-xs font-display font-bold bg-accent text-zinc-950 px-3 py-1.5 rounded-lg hover:bg-white transition-colors duration-150 select-none"
+            data-tooltip="Copies the whole prompt"
+            data-tooltip-placement="left"
+            onclick={`
+              const t = document.getElementById('ai-prompt-text');
+              navigator.clipboard.writeText(t.textContent.trim()).then(() => {
+                this.textContent = 'Copied!';
+                setTimeout(() => { this.innerHTML = 'Copy prompt'; }, 1500);
+              });
+            `}
+          >
+            Copy prompt
+          </button>
+        </div>
+
+        <!-- Prompt text -->
+        <pre
+          id="ai-prompt-text"
+          class="p-5 overflow-y-auto max-h-80 text-xs font-mono text-zinc-400 leading-relaxed whitespace-pre-wrap"
+        >{prompt}</pre>
+
+      </div>
+    </Reveal>
+
+  </div>
+</section>

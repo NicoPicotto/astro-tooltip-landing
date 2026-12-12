@@ -1,0 +1,85 @@
+---
+import Reveal from "astro-reveal/Reveal.astro";
+---
+
+<section id="support" class="py-section px-6 overflow-x-hidden">
+  <div class="max-w-6xl mx-auto">
+
+    <Reveal animation="up" as="div" class="mb-20">
+      <p class="text-xs text-zinc-600 uppercase tracking-widest mb-3">Browser support</p>
+      <h2 class="font-display font-bold text-4xl sm:text-5xl text-white leading-tight">
+        Smart where it can be.<br />
+        <span class="text-zinc-500">Solid everywhere else.</span>
+      </h2>
+      <p class="mt-4 text-zinc-400 max-w-lg">
+        There's no mode to pick. The same stylesheet upgrades itself with <code>@supports</code>: modern browsers get anchor positioning, the rest get the classic CSS tooltip. Nothing ever breaks or gets stuck invisible.
+      </p>
+    </Reveal>
+
+    <!-- Comparison grid -->
+    <div class="grid sm:grid-cols-2 border border-zinc-800 rounded-xl divide-y divide-zinc-800 sm:divide-y-0 sm:divide-x mb-20">
+
+      <!-- Anchored -->
+      <Reveal animation="left" as="div" class="bg-zinc-950 p-6 sm:p-8 flex flex-col gap-5 rounded-t-xl sm:rounded-t-none sm:rounded-l-xl min-w-0 overflow-hidden">
+        <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <h3 class="font-display font-bold text-xl text-white">Anchored</h3>
+          <div class="flex items-center gap-2">
+            <span class="support-here support-here--anchored text-xs font-mono text-accent border border-accent/30 bg-accent/5 rounded-full px-2.5 py-0.5">← your browser</span>
+            <span class="text-xs font-mono text-zinc-600 border border-zinc-800 rounded-full px-2.5 py-0.5">modern</span>
+          </div>
+        </div>
+        <ul class="flex flex-col gap-2.5 text-sm text-zinc-400">
+          <li class="flex gap-2"><span class="text-accent mt-0.5">✓</span> Flips to the other side when it doesn't fit</li>
+          <li class="flex gap-2"><span class="text-accent mt-0.5">✓</span> Escapes <code>overflow: hidden</code> parents</li>
+          <li class="flex gap-2"><span class="text-accent mt-0.5">✓</span> Stays inside the viewport at the edges</li>
+          <li class="flex gap-2"><span class="text-accent mt-0.5">✓</span> Popovers open right next to their trigger</li>
+        </ul>
+        <p class="text-xs text-zinc-600 font-mono mt-auto">@supports (anchor-scope: all)</p>
+      </Reveal>
+
+      <!-- Classic -->
+      <Reveal animation="right" as="div" class="bg-zinc-950 p-6 sm:p-8 flex flex-col gap-5 rounded-b-xl sm:rounded-b-none sm:rounded-r-xl min-w-0 overflow-hidden">
+        <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <h3 class="font-display font-bold text-xl text-white">Classic</h3>
+          <div class="flex items-center gap-2">
+            <span class="support-here support-here--classic text-xs font-mono text-accent border border-accent/30 bg-accent/5 rounded-full px-2.5 py-0.5">← your browser</span>
+            <span class="text-xs font-mono text-zinc-600 border border-zinc-800 rounded-full px-2.5 py-0.5">fallback</span>
+          </div>
+        </div>
+        <ul class="flex flex-col gap-2.5 text-sm text-zinc-400">
+          <li class="flex gap-2"><span class="text-accent mt-0.5">✓</span> Tooltips still work, in every browser</li>
+          <li class="flex gap-2"><span class="text-accent mt-0.5">✓</span> Same API, same markup, same styles</li>
+          <li class="flex gap-2"><span class="text-accent mt-0.5">✓</span> Popovers open centred (the browser default)</li>
+          <li class="flex gap-2"><span class="text-zinc-600 mt-0.5">—</span> No flipping at viewport edges</li>
+          <li class="flex gap-2"><span class="text-zinc-600 mt-0.5">—</span> Can be clipped by <code>overflow: hidden</code></li>
+        </ul>
+        <p class="text-xs text-zinc-600 font-mono mt-auto">position: absolute</p>
+      </Reveal>
+
+    </div>
+
+    <!-- Honest trade-off -->
+    <Reveal animation="up" as="div">
+      <div class="bg-zinc-900/50 border border-zinc-800 rounded-xl p-6 flex flex-col sm:flex-row gap-4 items-start">
+        <span class="text-lg mt-0.5">ℹ</span>
+        <div>
+          <p class="font-display font-bold text-white text-sm mb-1">The honest trade-off of zero JS</p>
+          <p class="text-sm text-zinc-400 leading-relaxed">
+            CSS can't listen for keys, so <code>Escape</code> doesn't hide a hover tooltip — moving the pointer away or blurring does. Popovers <em>do</em> close on Escape, natively. Keep tooltip text short and non-interactive; for links or buttons inside, use a <code>&lt;Popover&gt;</code>.
+            Check <a href="https://caniuse.com/css-anchor-positioning" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">caniuse.com/css-anchor-positioning</a> for current support.
+          </p>
+        </div>
+      </div>
+    </Reveal>
+
+  </div>
+</section>
+
+<style>
+  /* Zero-JS browser detection: the same @supports the library uses. */
+  .support-here--anchored { display: none; }
+  @supports (anchor-scope: all) and (position-try-fallbacks: flip-block) {
+    .support-here--anchored { display: inline-block; }
+    .support-here--classic { display: none; }
+  }
+</style>

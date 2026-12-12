@@ -1,0 +1,107 @@
+---
+import Reveal from "astro-reveal/Reveal.astro";
+import CodeBlock from "./CodeBlock.astro";
+
+const steps = [
+  {
+    num: "01",
+    title: "Install & configure",
+    description: "Add astro-tooltip to your project and register the integration. It only injects a stylesheet.",
+    snippets: [
+      {
+        label: "Terminal",
+        code: `npx astro add astro-tooltip
+# or: npm install astro-tooltip`,
+      },
+      {
+        label: "astro.config.ts",
+        code: `import { defineConfig } from "astro/config";
+import tooltip from "astro-tooltip";
+
+export default defineConfig({
+  integrations: [tooltip()], // zero JS, always
+});`,
+      },
+    ],
+  },
+  {
+    num: "02",
+    title: "Add a tooltip",
+    description: "Put data-tooltip on anything. Or use the component, which also wires aria-describedby at build time.",
+    snippets: [
+      {
+        label: "Any HTML",
+        code: `<button data-tooltip="Save your changes">Save</button>
+
+<!-- icon-only: the aria-label becomes the tooltip -->
+<button aria-label="Copy" data-tooltip>⎘</button>`,
+      },
+      {
+        label: "MyPage.astro",
+        code: `---
+import Tooltip from "astro-tooltip/Tooltip.astro";
+---
+
+<Tooltip as="button" text="Save your changes" placement="bottom">
+  Save
+</Tooltip>`,
+      },
+    ],
+  },
+  {
+    num: "03",
+    title: "Add a popover",
+    description: "Click to open, click outside or Escape to close. The browser does all of it.",
+    snippets: [
+      {
+        label: "MyPage.astro",
+        code: `---
+import Popover from "astro-tooltip/Popover.astro";
+---
+
+<Popover label="Options" placement="bottom-start">
+  <a href="/settings">Settings</a>
+  <a href="/logout">Log out</a>
+</Popover>`,
+      },
+    ],
+  },
+];
+---
+
+<section id="quickstart" class="py-section px-6">
+  <div class="max-w-6xl mx-auto">
+
+    <Reveal animation="up" as="div" class="mb-20">
+      <p class="text-xs text-zinc-600 uppercase tracking-widest mb-3">Quickstart</p>
+      <h2 class="font-display font-bold text-4xl sm:text-5xl text-white leading-tight">
+        Up in three steps.
+      </h2>
+    </Reveal>
+
+    <div class="flex flex-col gap-20">
+      {steps.map(({ num, title, description, snippets }, i) => (
+        <Reveal animation="up" index={i} as="div">
+          <div class="grid lg:grid-cols-[200px_1fr] gap-8">
+            <!-- Step label -->
+            <div>
+              <span class="font-display font-bold text-6xl text-zinc-800 leading-none">{num}</span>
+              <h3 class="font-display font-bold text-xl text-white mt-2">{title}</h3>
+              <p class="text-sm text-zinc-400 mt-2 leading-relaxed">{description}</p>
+            </div>
+            <!-- Snippets -->
+            <div class="flex flex-col gap-4 min-w-0">
+              {snippets.map(({ label, code }) => (
+                <div class="min-w-0">
+                  <p class="text-xs text-zinc-600 uppercase tracking-widest mb-2">{label}</p>
+                  <CodeBlock code={code} />
+                </div>
+              ))}
+            </div>
+          </div>
+        </Reveal>
+      ))}
+    </div>
+
+  </div>
+</section>

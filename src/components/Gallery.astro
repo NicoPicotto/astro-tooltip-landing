@@ -1,0 +1,111 @@
+---
+import Reveal from "astro-reveal/Reveal.astro";
+import CodeBlock from "./CodeBlock.astro";
+
+const variants = [
+  {
+    key: "top",
+    label: "top",
+    description: "The default. Sits above the trigger — and flips below when there's no room.",
+    trigger: "Save",
+    attrs: { "data-tooltip": "Save your changes" },
+    attrCode: `<button data-tooltip="Save your changes">\n  Save\n</button>`,
+    compCode: `<Tooltip as="button" text="Save your changes">\n  Save\n</Tooltip>`,
+  },
+  {
+    key: "bottom",
+    label: "bottom",
+    description: "Below the trigger. Great for nav bars and toolbars glued to the top.",
+    trigger: "Profile",
+    attrs: { "data-tooltip": "Your account", "data-tooltip-placement": "bottom" },
+    attrCode: `<button data-tooltip="Your account"\n        data-tooltip-placement="bottom">\n  Profile\n</button>`,
+    compCode: `<Tooltip as="button" text="Your account" placement="bottom">\n  Profile\n</Tooltip>`,
+  },
+  {
+    key: "left",
+    label: "left",
+    description: "To the left. Flips to the right side if it would leave the screen.",
+    trigger: "Next →",
+    attrs: { "data-tooltip": "Go to step 3", "data-tooltip-placement": "left" },
+    attrCode: `<button data-tooltip="Go to step 3"\n        data-tooltip-placement="left">\n  Next →\n</button>`,
+    compCode: `<Tooltip as="button" text="Go to step 3" placement="left">\n  Next →\n</Tooltip>`,
+  },
+  {
+    key: "right",
+    label: "right",
+    description: "To the right. Natural for sidebars and form hints.",
+    trigger: "Email",
+    attrs: { "data-tooltip": "We never share it", "data-tooltip-placement": "right" },
+    attrCode: `<button data-tooltip="We never share it"\n        data-tooltip-placement="right">\n  Email\n</button>`,
+    compCode: `<Tooltip as="button" text="We never share it" placement="right">\n  Email\n</Tooltip>`,
+  },
+  {
+    key: "label",
+    label: "icon button",
+    description: "Leave data-tooltip empty and it shows the aria-label. One string: accessible name and visible tooltip.",
+    trigger: "⎘",
+    attrs: { "aria-label": "Copy to clipboard", "data-tooltip": "" },
+    attrCode: `<button aria-label="Copy to clipboard" data-tooltip>\n  ⎘\n</button>`,
+    compCode: `<Tooltip as="button" text="Copy to clipboard" label>\n  ⎘\n</Tooltip>`,
+  },
+  {
+    key: "light",
+    label: "light theme",
+    description: "A preset for dark UIs. Or bring your own colours with CSS variables.",
+    trigger: "Share",
+    attrs: { "data-tooltip": "Copy a public link", "data-tooltip-theme": "light" },
+    attrCode: `<button data-tooltip="Copy a public link"\n        data-tooltip-theme="light">\n  Share\n</button>`,
+    compCode: `<Tooltip as="button" text="Copy a public link" theme="light">\n  Share\n</Tooltip>`,
+  },
+];
+---
+
+<section id="gallery" class="py-section px-6">
+  <div class="max-w-6xl mx-auto">
+
+    <Reveal animation="up" as="div" class="mb-20">
+      <p class="text-xs text-zinc-600 uppercase tracking-widest mb-3">Live gallery</p>
+      <h2 class="font-display font-bold text-4xl sm:text-5xl text-white leading-tight">
+        Four placements.<br />
+        <span class="text-zinc-500">One attribute.</span>
+      </h2>
+      <p class="mt-4 text-zinc-400 max-w-lg">
+        Each demo is pinned open so you can see it while you scroll. Hover or Tab to the buttons and they behave like the real thing.
+      </p>
+    </Reveal>
+
+    <div class="flex flex-col gap-28">
+      {variants.map(({ key, label, description, trigger, attrs, attrCode, compCode }) => (
+        <div class="grid lg:grid-cols-2 gap-8 items-center">
+
+          <!-- Live demo -->
+          <Reveal animation="up" as="div">
+            <div class="bg-surface border border-zinc-800 rounded-xl p-10 flex flex-col items-center justify-center gap-6 min-h-60 text-center">
+              <div class="h-16 flex items-center justify-center">
+                <button
+                  {...attrs}
+                  data-tooltip-open
+                  class={`font-display font-bold border border-zinc-700 text-zinc-200 rounded-lg hover:border-accent hover:text-accent transition-colors duration-200 ${key === "label" ? "text-2xl w-12 h-12" : "text-sm px-5 py-3"}`}
+                >
+                  {trigger}
+                </button>
+              </div>
+              <span class="font-display font-bold text-2xl text-white">{label}</span>
+              <p class="text-sm text-zinc-500 max-w-xs">{description}</p>
+            </div>
+          </Reveal>
+
+          <!-- Code snippet -->
+          <div class="flex flex-col gap-3 min-w-0">
+            <p class="text-xs text-zinc-600 uppercase tracking-widest">Attribute</p>
+            <CodeBlock code={attrCode} />
+            <p class="text-xs text-zinc-600 uppercase tracking-widest mt-2">Component</p>
+            <CodeBlock code={compCode} />
+          </div>
+
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>

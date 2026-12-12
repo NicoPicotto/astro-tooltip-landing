@@ -1,0 +1,132 @@
+---
+import Reveal from "astro-reveal/Reveal.astro";
+import CodeBlock from "./CodeBlock.astro";
+
+const cssVars = [
+  { name: "--tooltip-bg", default: "#18181b", description: "Background colour" },
+  { name: "--tooltip-color", default: "#fafafa", description: "Text colour" },
+  { name: "--tooltip-border", default: "rgb(255 255 255 / .08)", description: "Border colour" },
+  { name: "--tooltip-radius", default: "6px", description: "Corner radius" },
+  { name: "--tooltip-padding", default: ".375em .625em", description: "Inner padding" },
+  { name: "--tooltip-font-size", default: ".8125rem", description: "Text size (also via the size preset)" },
+  { name: "--tooltip-max-width", default: "16rem", description: "Longer text wraps past this width" },
+  { name: "--tooltip-offset", default: "8px", description: "Gap between trigger and tooltip" },
+  { name: "--tooltip-delay", default: "100ms", description: "Wait before showing (also via the delay preset)" },
+  { name: "--tooltip-duration", default: "150ms", description: "Fade / slide duration" },
+  { name: "--tooltip-easing", default: "cubic-bezier(.16,1,.3,1)", description: "Easing function" },
+  { name: "--tooltip-motion", default: "4px", description: "Slide distance (0 with reduced motion)" },
+];
+
+const swatches = [
+  { label: "Brand", style: "--tooltip-bg:#b9ff57;--tooltip-color:#09090b;--tooltip-border:transparent", tip: "Your brand colour" },
+  { label: "Pill", style: "--tooltip-radius:999px;--tooltip-padding:.4em .9em", tip: "Fully rounded" },
+  { label: "Slow", style: "--tooltip-delay:500ms;--tooltip-duration:400ms;--tooltip-motion:12px", tip: "Takes its time" },
+  { label: "Big", style: "--tooltip-font-size:1rem;--tooltip-offset:14px;--tooltip-padding:.6em .9em", tip: "Larger and further" },
+];
+---
+
+<section class="py-section px-6">
+  <div class="max-w-6xl mx-auto">
+
+    <Reveal animation="up" as="div" class="mb-16">
+      <p class="text-xs text-zinc-600 uppercase tracking-widest mb-3">Customization</p>
+      <h2 class="font-display font-bold text-4xl sm:text-5xl text-white leading-tight">
+        Tune with CSS vars.
+      </h2>
+      <p class="mt-4 text-zinc-400 max-w-lg">
+        CSS vars, presets, and ancestor theming — all without JS.
+        Precedence: <code class="text-accent">inline &gt; preset &gt; inherited &gt; default</code>.
+      </p>
+    </Reveal>
+
+    <!-- Live swatches -->
+    <Reveal animation="up" as="div" class="mb-16">
+      <p class="text-xs text-zinc-600 uppercase tracking-widest mb-3">Try them</p>
+      <div class="bg-surface border border-zinc-800 rounded-xl p-8 flex flex-wrap gap-3 justify-center">
+        {swatches.map(({ label, style, tip }) => (
+          <button
+            data-tooltip={tip}
+            style={style}
+            class="font-display font-bold text-sm border border-zinc-700 text-zinc-200 px-5 py-3 rounded-lg hover:border-accent hover:text-accent transition-colors duration-200"
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+    </Reveal>
+
+    <!-- Vars table -->
+    <Reveal animation="up" as="div" class="mb-16">
+      <div class="border border-zinc-800 rounded-xl overflow-hidden">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-zinc-800 bg-surface">
+              <th class="text-left px-6 py-3 font-display font-bold text-zinc-400 text-xs uppercase tracking-widest">Variable</th>
+              <th class="text-left px-6 py-3 font-display font-bold text-zinc-400 text-xs uppercase tracking-widest hidden sm:table-cell">Default</th>
+              <th class="text-left px-6 py-3 font-display font-bold text-zinc-400 text-xs uppercase tracking-widest">Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            {cssVars.map(({ name, default: def, description }, i) => (
+              <tr class={`border-b border-zinc-800/50 hover:bg-zinc-900/50 transition-colors ${i === cssVars.length - 1 ? "border-none" : ""}`}>
+                <td class="px-6 py-4 font-mono text-accent text-xs whitespace-nowrap">{name}</td>
+                <td class="px-6 py-4 font-mono text-zinc-500 text-xs whitespace-nowrap hidden sm:table-cell">{def}</td>
+                <td class="px-6 py-4 text-zinc-400">{description}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="text-xs text-zinc-600 mt-3">Popovers use the same names with a <code>--popover-</code> prefix.</p>
+    </Reveal>
+
+    <!-- Presets -->
+    <Reveal animation="up" as="div" class="mb-16">
+      <p class="text-xs text-zinc-600 uppercase tracking-widest mb-3">Presets</p>
+      <p class="text-sm text-zinc-400 max-w-lg mb-6 leading-relaxed">
+        Shorthand attributes for common values — less typing, same result.
+      </p>
+      <CodeBlock code={`<!-- theme: "dark" (default) | "light" -->
+<button data-tooltip="Hi" data-tooltip-theme="light">…</button>
+
+<!-- delay: "instant" | "short" (default) | "long" -->
+<button data-tooltip="Hi" data-tooltip-delay="instant">…</button>
+
+<!-- size: "small" | "large" -->
+<button data-tooltip="Hi" data-tooltip-size="large">…</button>
+
+<!-- component syntax -->
+<Tooltip as="button" text="Hi" theme="light" delay="instant" size="large">…</Tooltip>`} />
+    </Reveal>
+
+    <!-- Theming / inheritance -->
+    <Reveal animation="up" as="div" class="mb-16">
+      <p class="text-xs text-zinc-600 uppercase tracking-widest mb-3">Theming & inheritance</p>
+      <p class="text-sm text-zinc-400 max-w-lg mb-6 leading-relaxed">
+        Set <code>--tooltip-*</code> on any ancestor — every tooltip inside inherits it.
+        Inline or preset values on the element itself always win.
+      </p>
+      <CodeBlock code={`<nav style="--tooltip-bg: #b9ff57; --tooltip-color: #09090b">
+  <!-- every tooltip inside is lime -->
+  <a href="/" data-tooltip="Home">⌂</a>
+  <a href="/docs" data-tooltip="Docs">?</a>
+  <a href="/me" data-tooltip="You" style="--tooltip-bg: #fff">
+    <!-- inline wins: this one is white -->
+    ☺
+  </a>
+</nav>`} />
+    </Reveal>
+
+    <!-- Global override -->
+    <Reveal animation="up" as="div">
+      <p class="text-xs text-zinc-600 uppercase tracking-widest mb-3">Global override</p>
+      <CodeBlock code={`:root {
+  --tooltip-bg: #b9ff57;     /* brand colour */
+  --tooltip-color: #09090b;
+  --tooltip-radius: 999px;   /* pill */
+  --popover-radius: 16px;
+}`} />
+    </Reveal>
+
+  </div>
+</section>
