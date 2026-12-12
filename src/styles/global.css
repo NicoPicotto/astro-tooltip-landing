@@ -37,6 +37,15 @@ body {
    @apply bg-zinc-950 text-zinc-100 font-body antialiased;
 }
 
+/* Side reveals (data-reveal="left"/"right") start translated by
+   --reveal-distance; until they're revealed they'd add horizontal scroll on
+   narrow screens. `clip` (not `hidden`) creates no scroll container, so the
+   fixed nav, sticky elements and anchored tooltips are unaffected. */
+html,
+body {
+   overflow-x: clip;
+}
+
 /* Smooth scroll */
 html {
    scroll-behavior: smooth;
